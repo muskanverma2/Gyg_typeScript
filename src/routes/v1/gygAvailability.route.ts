@@ -1,0 +1,10 @@
+import express from 'express';
+import * as gygAvailabilityController from '../../controllers/gygAvailability.controller';
+const router = express.Router();
+router.get('/1/get-availabilities',gygAvailabilityController.getAvailability);
+router.post('/1/reserve', gygAvailabilityController.create);
+router.post('/1/cancel-reservation', gygAvailabilityController.cancelReservation); 
+router.post('/1/book', gygAvailabilityController.createBooking);
+router.post('/1/cancel-booking', gygAvailabilityController.cancelBooking);
+router.get('/gyg-bookings',gygAvailabilityController.getAllGygBookings);
+export default router;

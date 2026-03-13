@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "outDir": "./dist",
+    "rootDir": "./",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "allowJs": true
+  },
+  "include": ["src/**/*", "middlewares/**/*", "app.ts", "lambda-local-server.ts", "test-*.ts", "src/handlers/**/*"],
+  "exclude": ["node_modules", "dist", "**/*.spec.ts", ".aws-sam"]
+}

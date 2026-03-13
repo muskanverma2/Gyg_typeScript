@@ -1,0 +1,35 @@
+const serverless = require('serverless-http');
+const express = require('express');
+const cors = require('cors');
+const connectDB = require('../config/db');
+const productRoute = require('../routes/v1/product.routes');
+const app = express();
+app.use(cors());
+app.use(express.json());
+app.use('/v1/product', productRoute);
+app.get('/health', (req, res) => {
+  res.json({ status: 'ok', service: 'product' });
+});
+const serverlessHandler = serverless(app, {
+  binary: ['image/*', 'application/pdf']
+});
+const handler = async (event, context) => {
+  context.callbackWaitsForEmptyEventLoop = false;
+  try {
+    await connectDB();
+  } catch (error) {
+    console.error('Database connection error:', error);
+    return {
+      statusCode: 500,
+      body: JSON.stringify({
+        success: false,
+        message: 'Database connection failed',
+        error: error.message
+      })
+    };
+  }
+  return await serverlessHandler(event, context);
+};
+
+module.exports = { handler };
+
